@@ -3,6 +3,7 @@ import io
 import json
 import shutil
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stderr, redirect_stdout
 
 import pysam
@@ -131,7 +132,8 @@ class SensitivityTests(unittest.TestCase):
         self.assertEqual((matrix.sum(),features[0][0],cells), (1,"tx",["A"*20]))
 
     def test_preset_requires_reference(self):
-        with redirect_stderr(io.StringIO()) as err:
+        # Isolate the reference check even on hosts without the optional mapper.
+        with patch("isoflora.cli.shutil.which", return_value="minimap2"), redirect_stderr(io.StringIO()) as err:
             status = main(["run","--sample","t","--bam","input.bam","--gtf",str(self.gtf),
                            "--out-dir",str(self.root/"test"),"--isoform-mode","sensitive"])
         self.assertEqual(status, 1)
