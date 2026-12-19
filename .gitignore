@@ -1,0 +1,47 @@
+# Python and build tools
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+.env
+.env.*
+.DS_Store
+
+# Local data, reference indexes and runs
+*.bam
+*.bai
+*.cram
+*.crai
+*.sam
+*.fa
+*.fai
+*.fasta
+*.gtf
+*.gtf.gz
+*.fq
+*.fq.gz
+*.fastq
+*.fastq.gz
+*.mmi
+*.db
+*.log
+/results/
+/reference-cache/
+/demo-input/
+/demo-out/
+/demo-consensus/
+**/tagged.bam*
+**/matrix/
+**/discovery/
+
+# Small, verified synthetic fixtures
+!examples/c4/demo.bam
+!examples/c4/demo.bam.bai
+!examples/c4/genes.gtf
+!examples/c4/reference.fa
+!examples/c4/reference.fa.fai
