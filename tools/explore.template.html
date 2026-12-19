@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IsoFlora · 转录本定量对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:#163340;font:15px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;margin:3vw auto;padding:0 4% 30px}header{border-top:4px solid #00766f;padding-top:12px}
+h1{font-size:clamp(25px,3vw,36px);margin:3px 0 6px}h2{font-size:26px;margin:0}p{margin:5px 0}
+small,.hint,footer{font-size:13px;color:#4b656f}footer{padding-top:14px}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.box{background:white;border-radius:10px;border:1px solid #d8e3e3;padding:17px;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:pointer;border-radius:6px}
+button:hover{background:#f1f6f6}button:focus-visible,input:focus-visible{outline:2px solid #00766f}
+.switch{border:1px solid #d0dedd;border-radius:9px;background:white;padding:4px}.switch button{padding:6px 12px}
+.switch [aria-pressed=true]{background:#12675f;color:#fff}
+.stat{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0 6px;gap:10px}
+b{display:block;font-size:clamp(21px,2.7vw,29px);font-weight:650;line-height:1.35}
+.grid{display:grid;grid-template-columns:315px minmax(0,1fr);gap:14px;margin-top:14px}.grid section{min-width:0}
+input[type=search]{display:block;border:1px solid #acbfbe;border-radius:6px;width:100%;padding:8px 10px;margin:6px 0}
+#list{max-height:590px;overflow:auto;margin-top:8px}#list button{display:flex;justify-content:space-between;width:100%;text-align:left;align-items:center;padding:8px 9px;gap:6px}
+#list span{min-width:0;overflow-wrap:anywhere}#list small{white-space:nowrap}
+#list button[aria-pressed=true]{background:#e4f3ef;color:#005950;font-weight:600}
+.strict{color:#495b9b}.assembled{color:#995517}.consensus{color:#006e62}.stroke{display:inline-block;height:9px;width:12px;background:currentColor;margin-right:6px;border-radius:2px}
+.legend{padding:10px 0 8px;border-bottom:1px solid #e1eaeb;margin:10px 0;font-size:14px}
+#txs article{padding:12px 0 17px;border-bottom:1px solid #e1eaeb}
+#txs strong{font:600 14px/1.5 ui-monospace,monospace}svg{width:100%;height:39px;display:block;margin:4px 0}
+.bar{display:grid;grid-template-columns:70px minmax(0,1fr) 62px 70px;align-items:center;font-size:14px;gap:8px;margin-top:3px;text-align:right}
+.bar span:first-child{text-align:left}.track{height:9px;background:#f0f3f5;border-radius:3px}.fill{height:100%;background:currentColor;border-radius:3px}
+.hint{background:#f1f6f6;border-radius:6px;padding:10px 12px;margin-top:10px}
+.support{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.support b{color:#154c46;font-size:17px}.hint summary{cursor:pointer;font-weight:600}
+.hint p{margin:4px 0 0}#txs article.hit strong{background:#fff1c9;color:#673f13;padding:0 5px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#list{max-height:155px}.box{padding:13px}.bar{grid-template-columns:57px minmax(0,1fr) 55px 60px;font-size:13px;gap:4px}}
+@media(max-width:700px){.stat{grid-template-columns:repeat(6,1fr);gap:6px}.stat .box{padding:10px 5px;font-size:12px;grid-column:span 2;text-align:center}.stat b{font-size:17px}.stat .box:nth-child(n+4){grid-column:span 3}.support{grid-template-columns:repeat(3,1fr)}.hint{padding:8px}.legend{font-size:13px}}
+</style></head>
+<body><main>
+<header><small id="sample"></small><div class="flex"><h1>转录本定量对照</h1>
+<div class="switch" aria-label="矩阵范围"><button id="raw" aria-pressed="true">全部条码</button><button id="filtered" aria-pressed="false">最终入选</button></div></div>
+<p>三种模式使用同一批分子，计数不能相加。参考注释中的唯一路径不能证明真实归属，也不代表准确率。</p></header>
+<div class="stat" aria-live="polite">
+<div class="box strict">严格注释 UMI<b id="s"></b></div><div class="box assembled">组装回贴 UMI<b id="a"></b></div>
+<div class="box consensus">分子共识 UMI<b id="c"></b></div>
+<div class="box">基因并集<b id="genes"></b></div><div class="box">转录本并集<b id="tx"></b></div>
+</div>
+<small id="evidence"></small>
+<div class="grid"><aside class="box">
+<label for="search">查找基因或转录本</label>
+<input id="search" type="search" placeholder="基因名或参考 ID" autocomplete="off">
+<label><input type="checkbox" id="multi"> 只看至少两种转录本</label>
+<div class="flex"><small id="found"></small><small>严格 / 回贴 / 共识</small></div>
+<div id="list"></div></aside>
+<section class="box">
+<h2 id="name"></h2><small id="locus"></small>
+<div class="legend flex"><span><span class="strict"><i class="stroke"></i>严格注释</span>　<span class="assembled"><i class="stroke"></i>组装回贴</span>　<span class="consensus"><i class="stroke"></i>分子共识</span></span><span>分子数　基因内占比</span></div>
+<details class="hint"><summary>如何解读共识路径证据</summary>
+<p>每个转录本仅统计共识模式已归属的 UMI。完整链要求至少一条读段跨过参考转录本的所有接点，不要求覆盖转录本的精确起止位置。其余有剪接证据的分子计入仅局部链。</p>
+<p>特异接点只在该基因的一种参考转录本中出现。最弱接点及最弱相邻对分别取所有接点、所有相邻接点对的最低支持 UMI 数。一个接点对必须由同一条读段连续覆盖。证据可重叠，不能相加。横线表示不适用。</p>
+</details>
+<div id="txs"></div>
+<p class="hint">深色块表示参考外显子，细线表示内含子。坐标从左到右递增，同一基因内使用相同的基因组尺度。条形长度按该基因中最高的单个转录本计数缩放。</p>
+</section></div>
+<footer>检出数与多转录本筛选按三种模式的并集计算，只统计有转录本归属的分子。基因内占比的分母为该模式下同基因所有转录本的 UMI 之和。搜索只筛选基因列表，顶部统计始终对应所选条码范围。</footer>
+</main>
+<script>
+"use strict";
+const db=__ISOF_DATA__, get=id=>document.getElementById(id), num=n=>n.toLocaleString("en-US");
+const make=(parent,tag,cls,text)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;parent.appendChild(e);return e};
+const sum=(xs,f)=>xs.reduce((s,x)=>s+f(x),0);
+const modes=["strict","assembled","consensus"], names=["严格注释","组装回贴","分子共识"];
+let k=0,view=[],focusId="",matches=[];
+get("sample").textContent="IsoFlora　/　"+db.sample;
+function draw(parent,tx,lo,hi){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ const x=v=>2+(v-lo)*994/(hi-lo+1);
+ svg.setAttribute("viewBox","0 0 1000 36");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("role","img");svg.setAttribute("aria-label",tx.id+" 参考外显子");
+ function block(a,b,h,c,title){
+ const r=document.createElementNS(svg.namespaceURI,"rect");
+ for(const [key,v] of Object.entries({x:x(a),y:18-h/2,width:Math.max(2,x(b+1)-x(a)),height:h,fill:c}))r.setAttribute(key,v);
+ const hint=document.createElementNS(svg.namespaceURI,"title");hint.textContent=title;r.appendChild(hint);svg.appendChild(r)}
+ block(tx.ex[0][0],tx.ex[tx.ex.length-1][1],1.6,"#879ba4","参考跨度");
+ tx.ex.forEach(([a,b],i)=>block(a,b,17,"#253c47","外显子区间 "+num(a)+" – "+num(b)));
+ parent.appendChild(svg);
+}
+function evidence(row,tx){
+ const box=make(row,"div","hint");
+ if(!tx.counts[k+2]){box.textContent="此范围内没有分子共识归属。";return}
+ if(tx.ex.length===1){box.textContent="单外显子转录本，无剪接接点。";return}
+ const j=tx.ex.length-1;
+ make(box,"span","",`共识路径支持（UMI）　参考接点 ${j} 个，其中特异接点 ${tx.support[0]} 个`);
+ const metrics=make(box,"div","support");
+ const labels=["完整链","仅局部链","含特异接点","最弱接点","最弱相邻对"];
+ tx.support[k===0?1:2].forEach((v,i)=>{
+   const cell=make(metrics,"div","",labels[i]);make(cell,"b","",v===null?"—":num(v));
+ });
+}
+function detail(g){
+ get("txs").replaceChildren();get("name").textContent=g?g.name:"没有匹配的基因";
+ get("locus").textContent="";
+ if(!g)return;
+ const intervals=g.active.flatMap(t=>t.ex);
+ const lo=Math.min(...intervals.map(e=>e[0])),hi=Math.max(...intervals.map(e=>e[1]));
+ get("locus").textContent=g.id+"　·　"+g.chrom+"  "+num(lo)+" – "+num(hi)+"　("+g.strand+")";
+ const max=Math.max(...g.active.map(t=>Math.max(...t.counts.slice(k,k+3))));
+ const q=get("search").value.trim().toLowerCase();
+ const hit=tx=>q && tx.id.toLowerCase()===q;
+ for(const tx of [...g.active].sort((a,b)=>Number(!!hit(b))-Number(!!hit(a)))){
+ let row=make(get("txs"),"article",hit(tx)?"hit":""),h=make(row,"div","flex");
+ make(h,"strong","",tx.id);make(h,"small","",tx.ex.length+" 个外显子　"+num(sum(tx.ex,e=>e[1]-e[0]+1))+" bp");
+ draw(row,tx,lo,hi);
+ for(let i=0;i<3;i++){
+ const v=tx.counts[k+i],total=g.totals[i],bar=make(row,"div","bar "+modes[i]);
+ make(bar,"span","",names[i]);let tr=make(bar,"div","track");
+ let fill=make(tr,"div","fill");fill.style.width=100*v/max+"%";if(v)fill.style.minWidth="2px";
+ make(bar,"span","",num(v));make(bar,"span","",total?(100*v/total).toFixed(1)+"%":"—");
+ }
+ evidence(row,tx);
+ }
+}
+function search(reset=false){
+ let q=get("search").value.trim().toLowerCase();
+ matches=view.filter(g=>(!get("multi").checked||g.active.length>=2)&&(!q||g.key.includes(q)));
+ let selected=matches.find(g=>g.id===focusId);
+ if(!selected||reset)selected=(q && matches.find(g=>g.name.toLowerCase()===q||g.id.toLowerCase()===q||g.active.some(t=>t.id.toLowerCase()===q)))||matches[0];
+ focusId=selected?selected.id:"";
+ get("found").textContent=num(matches.length)+" 个基因"+(matches.length>100?"，列前 100":"");
+ const list=get("list");list.replaceChildren();
+ const show=matches.slice(0,100);if(selected&&!show.includes(selected))show.unshift(selected);
+ for(const g of show){
+ let b=make(list,"button");b.setAttribute("aria-pressed",g===selected);
+ make(b,"span","",g.name);make(b,"small","",g.totals.map(num).join(" / "));
+ b.onclick=()=>{focusId=g.id;list.querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",el===b));detail(g)};
+ }
+ list.scrollTop=0;detail(selected);
+}
+function layer(idx){
+ k=idx;get("raw").setAttribute("aria-pressed",!idx);get("filtered").setAttribute("aria-pressed",!!idx);
+ view=[];
+ for(const g of db.genes){
+ g.active=g.tx.filter(t=>t.counts[k]||t.counts[k+1]||t.counts[k+2]).sort((x,y)=>y.counts[k+2]-x.counts[k+2]||y.counts[k+1]-x.counts[k+1]||y.counts[k]-x.counts[k]);
+ if(!g.active.length)continue;
+ g.totals=[0,1,2].map(i=>sum(g.active,t=>t.counts[k+i]));
+ g.key=[g.id,g.name,...g.active.map(t=>t.id)].join(" ").toLowerCase();view.push(g)
+ }
+ view.sort((x,y)=>y.totals[2]-x.totals[2]||y.totals[1]-x.totals[1]||y.totals[0]-x.totals[0]);
+ ["s","a","c"].forEach((id,i)=>get(id).textContent=num(sum(view,g=>g.totals[i])));
+ const qc=db.qc[k?"filtered":"raw"];
+ get("evidence").textContent=`共识判定　单读段可确定 ${num(qc.unique)}　联合确定 ${num(qc.joint)}　归属未定 ${num(qc.ambiguous)}　路径冲突 ${num(qc.conflict)}　无可用路径 ${num(qc.unsupported)}`;
+ get("genes").textContent=num(view.length);get("tx").textContent=num(sum(view,g=>g.active.length));
+ if(!focusId){const first=view.find(g=>g.active.filter(t=>t.counts[k+2]>0).length>=2);if(first)focusId=first.id}
+ search();
+}
+get("search").addEventListener("input",()=>search(true));get("multi").onchange=()=>search();
+get("raw").onclick=()=>layer(0);get("filtered").onclick=()=>layer(3);layer(0);
+</script></body></html>

@@ -1,0 +1,7 @@
+include README.md CHANGELOG.md CONTRIBUTING.md
+include docs/guide.md
+include examples/demo.py
+include examples/c4/demo.bam examples/c4/demo.bam.bai examples/c4/demo.qc.tsv
+include examples/c4/genes.gtf examples/c4/reference.fa examples/c4/reference.fa.fai
+include tools/*.py tools/explore.template.html
+recursive-include tests *.py

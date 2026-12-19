@@ -1,0 +1,2 @@
+sample	raw_fastq_reads	model_reads	barcode_corrected_reads	valid_reads	aligned_mapped_reads	cb_assigned_reads	cdna_emitted_reads
+demo	8	8	8	8	8	8	8

@@ -1,0 +1,6 @@
+synthetic_chr	demo	exon	201	500	.	+	.	gene_id "G1"; transcript_id "T1"; gene_name "DemoG1";
+synthetic_chr	demo	exon	901	1100	.	+	.	gene_id "G1"; transcript_id "T1"; gene_name "DemoG1";
+synthetic_chr	demo	exon	1501	1800	.	+	.	gene_id "G1"; transcript_id "T1"; gene_name "DemoG1";
+synthetic_chr	demo	exon	201	500	.	+	.	gene_id "G1"; transcript_id "T2"; gene_name "DemoG1";
+synthetic_chr	demo	exon	1501	1800	.	+	.	gene_id "G1"; transcript_id "T2"; gene_name "DemoG1";
+synthetic_chr	demo	exon	2501	3100	.	+	.	gene_id "G2"; transcript_id "T3"; gene_name "DemoG2";
