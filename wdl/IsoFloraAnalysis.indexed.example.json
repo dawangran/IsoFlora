@@ -1,0 +1,22 @@
+{
+  "IsoFloraAnalysis.SampleID": "S1",
+  "IsoFloraAnalysis.IsoPrepWheel": "wdl/isoprep-0.2.0rc3+perf.6-py3-none-any.whl",
+  "IsoFloraAnalysis.FastqFile": [
+    "input/part1.fastq.gz",
+    "input/part2.fastq.gz"
+  ],
+  "IsoFloraAnalysis.Ref": "input/genome.fa",
+  "IsoFloraAnalysis.RefFai": "input/genome.fa.fai",
+  "IsoFloraAnalysis.Gtf": "input/genes.gtf.gz",
+  "IsoFloraAnalysis.WhiteFile": "input/cell_to_barcodes.csv",
+  "IsoFloraAnalysis.ValidFile": "input/selected_cells.csv",
+  "IsoFloraAnalysis.Fulllength": "all",
+  "IsoFloraAnalysis.ResolveSupportedTies": true,
+  "IsoFloraAnalysis.CellKey": "DB",
+  "IsoFloraAnalysis.CellCalling": "off",
+  "IsoFloraAnalysis.Cpu": 8,
+  "IsoFloraAnalysis.Mem": 64,
+  "IsoFloraAnalysis.DiskGB": 200,
+  "IsoFloraAnalysis.MapIndex": "reference/genome.mmi",
+  "IsoFloraAnalysis.MapManifest": "reference/genome.mmi.json"
+}

@@ -1,0 +1,13 @@
+{
+  "IsoFloraAnalysis.SampleID": "demo",
+  "IsoFloraAnalysis.BamFile": ["examples/c4/demo.bam"],
+  "IsoFloraAnalysis.IsoPrepQC": "examples/c4/demo.qc.tsv",
+  "IsoFloraAnalysis.Ref": "examples/c4/reference.fa",
+  "IsoFloraAnalysis.RefFai": "examples/c4/reference.fa.fai",
+  "IsoFloraAnalysis.Gtf": "examples/c4/genes.gtf",
+  "IsoFloraAnalysis.CellCalling": "off",
+  "IsoFloraAnalysis.MinGenes": 1,
+  "IsoFloraAnalysis.MinCells": 1,
+  "IsoFloraAnalysis.Cpu": 2,
+  "IsoFloraAnalysis.Mem": 4
+}

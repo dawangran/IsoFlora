@@ -6,7 +6,9 @@ IsoFlora 从 IsoPrep 的条码 BAM 或同一文库的原始 FASTQ 分片出发�
 
 IsoFlora quantifies genes and transcript isoforms in single-library C4 long-read data. The bundled synthetic BAM works with the standard Python installation and requires no external aligner.
 
-[使用与算法手册](docs/guide.md) · [更新记录](CHANGELOG.md) · [测试与贡献](CONTRIBUTING.md) · [合成样例](examples/c4/)
+[使用与算法手册](docs/guide.md) · [WDL 工作流](wdl/README.md) · [更新记录](CHANGELOG.md) · [测试与贡献](CONTRIBUTING.md) · [合成样例](examples/c4/)
+
+[下载 IsoPrep perf.6 和 IsoFlora WDL 工具包](https://github.com/dawangran/IsoPrep/releases/download/v0.2.0rc3-perf.6/IsoPrep-perf6-IsoFlora-WDL.zip)，内含配套 wheel、预处理与定量工作流、输入模板和合成样例。[版本说明和校验文件](https://github.com/dawangran/IsoPrep/releases/tag/v0.2.0rc3-perf.6)
 
 ## 快速开始 · Quick start
 
@@ -38,10 +40,10 @@ isoflora run --sample demo \
 | 未过滤的基因 UMI 矩阵 | `isoflora call-cells` | 使用 MEX 目录，可附加转录本矩阵 |
 | 完整的 balanced 结果 | `isoflora discover` | 使用原参考和包含 tagged.bam 的完整运行目录 |
 
-**0.1.2 一次只接收一个 BAM。** 重复指定 `--bam` 只会保留最后一个路径。同一文库若有多个已排序的技术分片，先确认参考序列和顺序一致、主读段 ID 全局唯一，再合并并统一去重。独立文库请分别运行。
+**0.1.2 命令行一次只接收一个 BAM。** 重复指定 `--bam` 只会保留最后一个路径。同一文库若有多个已排序的技术分片，先确认参考序列和顺序一致、主读段 ID 全局唯一，再合并并统一去重。[WDL 工作流](wdl/IsoFloraAnalysis.wdl) 会自动合并 `BamFile` 数组中的分片。独立文库请分别运行。
 
 ```bash
-samtools merge -` 6 -o S1.bam S1.part1.bam S1.part2.bam
+samtools merge -@ 6 -o S1.bam S1.part1.bam S1.part2.bam
 ```
 
 CB 是 20 个碱基的细胞条码，UR 是 10 个碱基的原始 UMI，均只允许 A、C、G、T。默认 `--umi-method exact` 按相同 UMI 合并。需要按丰度和序列邻近关系校正时使用 `--umi-method directional`。

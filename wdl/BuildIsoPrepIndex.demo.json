@@ -1,0 +1,6 @@
+{
+  "BuildIsoPrepIndex.Ref": "examples/c4/reference.fa",
+  "BuildIsoPrepIndex.IsoPrepWheel": "wdl/isoprep-0.2.0rc3+perf.6-py3-none-any.whl",
+  "BuildIsoPrepIndex.Cpu": 2,
+  "BuildIsoPrepIndex.Mem": 4
+}

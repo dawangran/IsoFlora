@@ -1,0 +1,14 @@
+{
+  "IsoFloraAnalysis.SampleID": "demo",
+  "IsoFloraAnalysis.IsoPrepWheel": "wdl/isoprep-0.2.0rc3+perf.6-py3-none-any.whl",
+  "IsoFloraAnalysis.FastqFile": ["demo-input/reads1.fastq.gz", "demo-input/reads2.fastq.gz"],
+  "IsoFloraAnalysis.Ref": "demo-input/reference.fa",
+  "IsoFloraAnalysis.Gtf": "demo-input/genes.gtf",
+  "IsoFloraAnalysis.Whitelist": "demo-input/whitelist.txt",
+  "IsoFloraAnalysis.ValidList": "demo-input/valid.cell.tsv",
+  "IsoFloraAnalysis.CellCalling": "off",
+  "IsoFloraAnalysis.MinGenes": 1,
+  "IsoFloraAnalysis.MinCells": 1,
+  "IsoFloraAnalysis.Cpu": 8,
+  "IsoFloraAnalysis.Mem": 4
+}

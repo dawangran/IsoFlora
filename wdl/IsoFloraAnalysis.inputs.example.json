@@ -1,0 +1,14 @@
+{
+  "IsoFloraAnalysis.SampleID": "S1",
+  "IsoFloraAnalysis.BamFile": ["input/S1.bam"],
+  "IsoFloraAnalysis.Ref": "input/genome.fa",
+  "IsoFloraAnalysis.RefFai": "input/genome.fa.fai",
+  "IsoFloraAnalysis.Gtf": "input/genes.gtf.gz",
+  "IsoFloraAnalysis.IsoformMode": "balanced",
+  "IsoFloraAnalysis.UmiMethod": "exact",
+  "IsoFloraAnalysis.CellKey": "CB",
+  "IsoFloraAnalysis.CellCalling": "auto",
+  "IsoFloraAnalysis.Cpu": 8,
+  "IsoFloraAnalysis.Mem": 64,
+  "IsoFloraAnalysis.DiskGB": 200
+}
